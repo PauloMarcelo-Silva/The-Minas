@@ -1,0 +1,26 @@
+{
+  "name": "de-minas-erp",
+  "version": "0.9.3",
+  "private": true,
+  "description": "De Minas ERP Etapa 9.3: vendas avulsas/históricas sem estoque, custos pendentes e correção ampliada de registros.",
+  "main": "server.js",
+  "scripts": {
+    "dev": "nodemon server.js",
+    "start": "node server.js",
+    "test": "node --test",
+    "db:check": "node scripts/check-database.js",
+    "db:backup": "node scripts/backup-database.js",
+    "db:import:stage7": "node scripts/import-from-stage7.js",
+    "db:import:stage8": "node scripts/import-from-stage8.js",
+    "db:import:stage9": "node scripts/import-from-stage9.js"
+  },
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}

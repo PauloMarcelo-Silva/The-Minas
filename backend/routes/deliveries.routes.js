@@ -1,0 +1,17 @@
+'use strict';
+const express=require('express');
+const c=require('../controllers/deliveries.controller');
+const manualSales=require('../controllers/manual-sales.controller');
+const router=express.Router();
+router.get('/deliveries/eligible-orders',c.eligible);
+router.get('/deliveries/orders/:id/remaining',c.remaining);
+router.get('/deliveries',c.list);
+router.post('/deliveries',c.create);
+router.get('/deliveries/:id',c.get);
+router.patch('/deliveries/:id/confirm',c.confirm);
+router.patch('/deliveries/:id/cancel',c.cancel);
+router.get('/sales',c.sales);
+router.post('/sales/manual',manualSales.create);
+router.patch('/sales/:id/items/:itemId/cost',manualSales.updateCost);
+router.get('/sales/:id',c.sale);
+module.exports=router;

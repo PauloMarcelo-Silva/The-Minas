@@ -1,0 +1,10 @@
+const express = require('express');
+const controller = require('../controllers/inventory.controller');
+const router = express.Router();
+router.get('/inventory',controller.list);
+router.get('/inventory/summary',controller.summary);
+router.get('/inventory/movements',controller.movements);
+router.get('/inventory/weights',controller.weights);
+router.post('/inventory/adjustments',controller.adjust);
+router.post('/inventory/conversions',controller.convert);
+module.exports=router;

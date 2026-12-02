@@ -1,0 +1,669 @@
+{
+  "project": "De Minas ERP",
+  "stage": "9.3",
+  "folder": "de-minas-erp-etapa-9-3",
+  "version": "0.9.3",
+  "description": "Etapa 9.3: correção lógica de compras, vendas e entregas; vendas avulsas/históricas sem movimentação de estoque; produto Diversos com preço padrão de venda R$ 62,20/kg; custo pendente tratado sem lucro fictício.",
+  "database_driver": "node:sqlite (DatabaseSync integrado ao Node.js)",
+  "minimum_node_version": "24.15.0",
+  "database_included": false,
+  "preservation": "Importador db:import:stage9 usa VACUUM INTO a partir da Etapa 9.2, verifica integrity_check e foreign_key_check, preserva origem e não sobrescreve destino. Migração 012 é aditiva; não apaga dados anteriores.",
+  "decisions": {
+    "stock": "peca_peso",
+    "receivingWeighing": "both",
+    "reservation": "confirmed",
+    "delivery": "both",
+    "salesRecognition": "per_delivery",
+    "supplierPayment": "term",
+    "customerReceipts": "flexible",
+    "supplierProductCatalog": "individual_product_links",
+    "customerRemoval": "logical_deactivation",
+    "supplierRemoval": "logical_deactivation",
+    "productRemoval": "logical_deactivation"
+  },
+  "migrations": [
+    "backend/database/migrations/001_core_and_catalog.sql",
+    "backend/database/migrations/002_orders_purchases_stock.sql",
+    "backend/database/migrations/003_sales_finance_admin.sql",
+    "backend/database/migrations/004_seed_initial_suppliers.sql",
+    "backend/database/migrations/005_stage4_supplier_costs_and_replenishment.sql",
+    "backend/database/migrations/006_inventory_balances_and_movements.sql",
+    "backend/database/migrations/007_deliveries_stock_outflows.sql",
+    "backend/database/migrations/008_financial_operations.sql",
+    "backend/database/migrations/009_reporting_indexes.sql",
+    "backend/database/migrations/010_safe_record_voids.sql",
+    "backend/database/migrations/011_monthly_order_planning.sql",
+    "backend/database/migrations/012_manual_sales_and_stockless_products.sql"
+  ],
+  "stage_9_features": [
+    "dashboard_month_year_filter",
+    "daily_monthly_revenue_and_net_result_trends",
+    "expense_category_analysis",
+    "top_products_by_revenue_and_margin",
+    "customer_profitability_analysis",
+    "supplier_purchase_analysis",
+    "current_inventory_value_and_historical_value_reconstruction",
+    "recent_activity_feed",
+    "day_month_year_custom_period_filters",
+    "previous_equal_length_period_comparison",
+    "csv_exports_sales_products_customers_suppliers_expenses_cashflow_inventory",
+    "browser_print_to_pdf",
+    "safe_logical_voids_purchases_inventory_sales_deliveries_orders_expenses_trips_customer_payments_supplier_payments",
+    "stock_and_financial_reversal_with_reason_and_audit_history"
+  ],
+  "stage_9_2_features": [
+    "order_registration_date_separate_from_expected_delivery_date",
+    "backfill_existing_expected_delivery_date_from_legacy_ordered_at",
+    "order_item_unit_piece_or_kg_independent_of_product_sale_mode",
+    "suggested_price_conversion_using_default_piece_weight",
+    "product_search_datalist_in_customer_order_form",
+    "auto_scroll_and_focus_to_new_order_item",
+    "logical_exclusion_of_cancelled_orders_with_reason_and_audit",
+    "monthly_consolidation_by_expected_delivery_month_and_year",
+    "monthly_piece_and_kg_quantities_kept_separate",
+    "estimated_weight_and_piece_conversions_using_default_weight",
+    "delivered_quantity_stock_available_pending_purchase_and_suggested_buy",
+    "estimated_gross_revenue_by_product_supplier_and_month_using_order_price_snapshots",
+    "monthly_supplier_document_copy_pdf_png",
+    "catalog_purchase_inventory_sales_delivery_sort_controls"
+  ],
+  "stage_9_3_features": [
+    "logical_removal_of_cancelled_purchases_and_deliveries_with_reason_and_audit",
+    "normal_sales_reversed_through_linked_delivery_to_prevent_orphan_records",
+    "generic_product_diversos_without_supplier_or_inventory_control",
+    "diversos_default_editable_sale_price_6220_brl_per_kg",
+    "manual_historical_sales_by_customer_and_past_sale_date",
+    "manual_sales_with_piece_or_kg_units_and_free_line_description",
+    "manual_sales_create_receivable_without_purchase_or_stock_movements",
+    "manual_unit_cost_capture_and_later_cost_correction",
+    "unknown_costs_marked_pending_and_excluded_from_final_profit_calculation",
+    "manual_sales_included_in_sales_finance_dashboard_and_reports",
+    "stockless_products_excluded_from_supplier_purchase_and_monthly_replenishment",
+    "block_disabling_inventory_control_when_product_has_history_or_supplier_link",
+    "manual_sale_void_without_physical_stock_return_but_blocked_by_real_receipts"
+  ],
+  "test_validation": {
+    "service_database_controller_tests_passed": 73,
+    "service_database_controller_tests_failed": 0,
+    "http_test_files_not_executed_due_to_express_install_timeout": [
+      "tests/api.test.js",
+      "tests/catalog.test.js",
+      "tests/finance.api.test.js",
+      "tests/manual-sales.api.test.js"
+    ],
+    "all_javascript_syntax_checks_passed": true,
+    "migration_import_smoke_test": "Etapa 9.2 (11 migrations) imported via VACUUM INTO; Etapa 9.3 migration 012 applied; integrity_check=ok; foreign_key_check=ok"
+  },
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 170,
+      "sha256": "cce229250ddea4027c07a248871d94f842a72117780d6413cad68c21abcb1db6"
+    },
+    {
+      "path": "README.md",
+      "bytes": 8489,
+      "sha256": "e478dfabb0b1d3114df138db279e3845d4c8eacae1ddcf6c179f0b0d18d12ac3"
+    },
+    {
+      "path": "backend/app.js",
+      "bytes": 2752,
+      "sha256": "b89fc2e40ef2df638effafc19ec501947825d8693b40f5a11b9ced52d5f84c78"
+    },
+    {
+      "path": "backend/config/env.js",
+      "bytes": 803,
+      "sha256": "6c7172d083d2752fd149fcdfa58a6e69f8dc4ecaa43c512bceb116e70a0f3574"
+    },
+    {
+      "path": "backend/controllers/catalog.controller.js",
+      "bytes": 4196,
+      "sha256": "a53eee4f8bd60a1ed4ce67db920e71f3b9261ccd4f2687c8804ca468405b4b8f"
+    },
+    {
+      "path": "backend/controllers/dashboard.controller.js",
+      "bytes": 289,
+      "sha256": "e43a48785c19cbd3a94e921fa9841977d44fcf866ed3880e2099285787f10654"
+    },
+    {
+      "path": "backend/controllers/deliveries.controller.js",
+      "bytes": 1361,
+      "sha256": "ce7a22a70de3329905a3ac481f6041dbf83db39849b8f37d8df5d0d655472d0e"
+    },
+    {
+      "path": "backend/controllers/finance.controller.js",
+      "bytes": 5000,
+      "sha256": "786e3ff326693a07f78e30c61b29d26f4c9e45eee1ab83238ea194ac8b249ef5"
+    },
+    {
+      "path": "backend/controllers/inventory.controller.js",
+      "bytes": 942,
+      "sha256": "0fae7429d68d4f6e277cc71a247ba84e9e2e984553aab37852e6ff16c7d8b9d4"
+    },
+    {
+      "path": "backend/controllers/manual-sales.controller.js",
+      "bytes": 740,
+      "sha256": "4898ead3ad0baa61af7d004df773c82f9aa127fa290c2c0d4e4d38be7bc89731"
+    },
+    {
+      "path": "backend/controllers/orders.controller.js",
+      "bytes": 2877,
+      "sha256": "8e22cba169c1edc2803ed0a12afe46205f5f13c24e131e8e7ee89e195852a015"
+    },
+    {
+      "path": "backend/controllers/purchases.controller.js",
+      "bytes": 1208,
+      "sha256": "609614958112f868ba67ac7b2cee21ff75c3984dbf6af917702b08722b5c11c3"
+    },
+    {
+      "path": "backend/controllers/record-management.controller.js",
+      "bytes": 597,
+      "sha256": "9432072ded3455a81b79865f32bf208e0dfc587cdf8387db3a6572a57f94f183"
+    },
+    {
+      "path": "backend/controllers/reports.controller.js",
+      "bytes": 861,
+      "sha256": "c21cdc3f3c34e14746df0fa925cb2d874c88028bde4588c9f15d457a7f25d032"
+    },
+    {
+      "path": "backend/controllers/system.controller.js",
+      "bytes": 725,
+      "sha256": "364b85d788eb55250f0029849945e649525b4803e95aff2a72e817af77c13257"
+    },
+    {
+      "path": "backend/database/index.js",
+      "bytes": 3947,
+      "sha256": "4162ebebca13da46a0ea0807bec37612f89ba866b95a35c40c3ac88eca01f233"
+    },
+    {
+      "path": "backend/database/migrate.js",
+      "bytes": 1923,
+      "sha256": "f6f375df71c7dc212d4d50f5719bd464d681fdec023d3e6db9e451d59b412eba"
+    },
+    {
+      "path": "backend/database/migrations/001_core_and_catalog.sql",
+      "bytes": 8256,
+      "sha256": "ed99f69f9865c114da5d636f9393dc0c8245edb8ab34a658a8d94113277bb1e7"
+    },
+    {
+      "path": "backend/database/migrations/002_orders_purchases_stock.sql",
+      "bytes": 10966,
+      "sha256": "02da2517049f2bf382f49634554b582a2a3549f77fe47cfc3918adbb1bd1dc35"
+    },
+    {
+      "path": "backend/database/migrations/003_sales_finance_admin.sql",
+      "bytes": 13539,
+      "sha256": "76ca27d33cd420a98f975375a8940dd3a8316a2c216be27ece13b7ba2ab24004"
+    },
+    {
+      "path": "backend/database/migrations/004_seed_initial_suppliers.sql",
+      "bytes": 802,
+      "sha256": "93f3ca7971eb4619f00f91a4532b03d133e81f056470a83a806e11d8a2bda4b4"
+    },
+    {
+      "path": "backend/database/migrations/005_stage4_supplier_costs_and_replenishment.sql",
+      "bytes": 2033,
+      "sha256": "819d97b1bb38d6d23d95016b8b9b82102497364938a1c128e00f1323fb88352a"
+    },
+    {
+      "path": "backend/database/migrations/006_inventory_balances_and_movements.sql",
+      "bytes": 2524,
+      "sha256": "2d81b7e49d61d1d47b7720a27033a56b37373c4cffdf9acb6057bb97094d52cd"
+    },
+    {
+      "path": "backend/database/migrations/007_deliveries_stock_outflows.sql",
+      "bytes": 2097,
+      "sha256": "7c97b8b22052043d65197195f2fc174753729265a469b7639b98d4d420fef713"
+    },
+    {
+      "path": "backend/database/migrations/008_financial_operations.sql",
+      "bytes": 3497,
+      "sha256": "1ab4b5c32a6c558d21350f5104d4155b2dd40216d443a3d8bb004a35633d9d7c"
+    },
+    {
+      "path": "backend/database/migrations/009_reporting_indexes.sql",
+      "bytes": 867,
+      "sha256": "64c54bacd2434a46ec170c437c47a40562ca5d74bacd995d09ca741e245d31be"
+    },
+    {
+      "path": "backend/database/migrations/010_safe_record_voids.sql",
+      "bytes": 1762,
+      "sha256": "f2a94f8f736ac06655abc6bd484bf0eb190228ba35e03fbf2e2cb327eb2ff179"
+    },
+    {
+      "path": "backend/database/migrations/011_monthly_order_planning.sql",
+      "bytes": 624,
+      "sha256": "967b2c26f6f19cbf10e792ca9109697ffa5db85a6cd9a514a44e4687ba1cfa8f"
+    },
+    {
+      "path": "backend/database/migrations/012_manual_sales_and_stockless_products.sql",
+      "bytes": 4180,
+      "sha256": "bf03dad1c15eca12dc276895b44393f1da738b7f8ab966241c6325c1d9463f0b"
+    },
+    {
+      "path": "backend/repositories/dashboard.repository.js",
+      "bytes": 673,
+      "sha256": "5c0c76ce6be66e5781019258583bcc7b8d62253e10ff380f12a55252d178383a"
+    },
+    {
+      "path": "backend/routes/catalog.routes.js",
+      "bytes": 1497,
+      "sha256": "46c1637d2092b2e08d88143c7544a0bccece3395b60f380e75c654e206c681ec"
+    },
+    {
+      "path": "backend/routes/dashboard.routes.js",
+      "bytes": 215,
+      "sha256": "19652d972b792af16e1e74ac76bfe9163af02e3067debd00d247d60cd783bde7"
+    },
+    {
+      "path": "backend/routes/deliveries.routes.js",
+      "bytes": 732,
+      "sha256": "8e77cdfa502a2376d11d6ecae5e4d1ca4ef6d833ac80e7132ebfa540613f1231"
+    },
+    {
+      "path": "backend/routes/finance.routes.js",
+      "bytes": 1885,
+      "sha256": "5b28209a8197b00b96ef5143dbbb2a3006f1ca98bad883126b74b378a651f2f3"
+    },
+    {
+      "path": "backend/routes/inventory.routes.js",
+      "bytes": 479,
+      "sha256": "ffadda2e2caa09bbd67d8897d0b38c11e198f66a09764378b06caec8158c47f8"
+    },
+    {
+      "path": "backend/routes/orders.routes.js",
+      "bytes": 1056,
+      "sha256": "47971c0f30ae96c7fad6c3494bc2e12c7491c02f5e631f3509b2fd96394deda2"
+    },
+    {
+      "path": "backend/routes/purchases.routes.js",
+      "bytes": 479,
+      "sha256": "c49d90b2acf428cd9f9924d96f15d4b19e7d1d92599b436e442ff9ed5e5db589"
+    },
+    {
+      "path": "backend/routes/record-management.routes.js",
+      "bytes": 352,
+      "sha256": "8c094ead4b066a67e4f24f8701664ca96eeedfed366614788e1d316fd69b0183"
+    },
+    {
+      "path": "backend/routes/reports.routes.js",
+      "bytes": 290,
+      "sha256": "217e93a69c61bfe4325953feb436d1b81d7d9c60824ac323fda013dd5540ee52"
+    },
+    {
+      "path": "backend/routes/system.routes.js",
+      "bytes": 191,
+      "sha256": "55d7cb139e43ed5a34a24ba757f610ae66529bbd4799f34832440e63ef2a8287"
+    },
+    {
+      "path": "backend/services/catalog.service.js",
+      "bytes": 35360,
+      "sha256": "4d910dd096cd42298d713cfe4603b9abb5fe633b7b1ff0f14147faec127f2908"
+    },
+    {
+      "path": "backend/services/dashboard.service.js",
+      "bytes": 1959,
+      "sha256": "9b321fd9eaa0e9d4e344c6c729bec7d1fb34f128fda1e0e30d0602b9c7859f23"
+    },
+    {
+      "path": "backend/services/deliveries.service.js",
+      "bytes": 19059,
+      "sha256": "b499ebec092159fa52a765590f61bb1c871f53d9b147ca14cf926295dac7103b"
+    },
+    {
+      "path": "backend/services/finance.service.js",
+      "bytes": 50703,
+      "sha256": "2ab609ec16c5c9797d52f6da33fdf9a8728846c0d2a0d5d0d7fe7a829ac6e2f0"
+    },
+    {
+      "path": "backend/services/inventory.service.js",
+      "bytes": 15974,
+      "sha256": "206c17b9927fbcc9243a6af0bf3c63a7df772b0496e0a9f9ae61fd6242cbc9c4"
+    },
+    {
+      "path": "backend/services/manual-sales.service.js",
+      "bytes": 12288,
+      "sha256": "4244a900bb1b067a1ecf036a3c0a82b6c63e4550dc13ea7d2cb44cf9782eb803"
+    },
+    {
+      "path": "backend/services/order-document.service.js",
+      "bytes": 7468,
+      "sha256": "04e3eb2a2f263cf8003307b974606d58269f28bbc33abc8540efd1af2a54c115"
+    },
+    {
+      "path": "backend/services/orders.service.js",
+      "bytes": 37246,
+      "sha256": "74036286db6e1e92796209661e1b9afd70d91e431916599c230ab2fefb123bb0"
+    },
+    {
+      "path": "backend/services/purchases.service.js",
+      "bytes": 26213,
+      "sha256": "720569037cf780a9121189e6e025f62ecfdc6fc6ab8e17e656c254731b73735d"
+    },
+    {
+      "path": "backend/services/record-management.service.js",
+      "bytes": 43305,
+      "sha256": "b53bd6c7c72e07a0fe2a4413068099c72fb7391cde512ad6abf4bdc21a374605"
+    },
+    {
+      "path": "backend/services/reports.service.js",
+      "bytes": 18952,
+      "sha256": "75e6ed88d7dec2fd4d1225045dbd0eb70952f5c667cd749c494ebb9c7583c3d9"
+    },
+    {
+      "path": "database/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/00-escopo-etapa-1.md",
+      "bytes": 3593,
+      "sha256": "7c4b7a720b580050198c9ecd7e57d59e1f59c8a56fec50a7df068fcc7f5b6035"
+    },
+    {
+      "path": "docs/01-requisitos-funcionais.md",
+      "bytes": 7106,
+      "sha256": "28c23fb7696c2578d7db9585f1444f53726d2938c402e4b8afd46a8e063d8a6a"
+    },
+    {
+      "path": "docs/02-processos-operacionais.md",
+      "bytes": 4326,
+      "sha256": "104b023c6649463b16cb0613bf40c1253d3115fb32caa43c3d40b629335eb499"
+    },
+    {
+      "path": "docs/03-modelo-de-dados.md",
+      "bytes": 9899,
+      "sha256": "5051fb613c1d77ed93c35790dc401949b7842b64f6b13d807643cbf0184ef5c3"
+    },
+    {
+      "path": "docs/04-dicionario-de-dados.md",
+      "bytes": 8372,
+      "sha256": "5b212422347d50155089f330c51d8b53fbdaa2f3d4c4b0f661ec147f509e9fcf"
+    },
+    {
+      "path": "docs/05-regras-de-negocio.md",
+      "bytes": 7485,
+      "sha256": "cdbc7a0cd91f7a155c4f756a6f34920d804614283bfdb52beba71e34ad843574"
+    },
+    {
+      "path": "docs/06-estrategia-de-importacao.md",
+      "bytes": 3475,
+      "sha256": "1128fa35ac07b52022bd74f7c18af99028f02636b3909a863ea171d816b854bd"
+    },
+    {
+      "path": "docs/07-plano-de-testes.md",
+      "bytes": 5141,
+      "sha256": "da8223d2b589bd011182f6e86abd7a550e19e244b80563b0d3b3cedfd4766783"
+    },
+    {
+      "path": "docs/08-arquitetura-tecnica.md",
+      "bytes": 3770,
+      "sha256": "2d039bfc447b4f0345b2caaa9bfe6e498a58c93ab627074547722c10d5cc4158"
+    },
+    {
+      "path": "docs/09-etapa-2-implementacao.md",
+      "bytes": 4159,
+      "sha256": "9bf2ad3eec988877542aadf644b7eb3a5d9f69899790de1eab9fa9e7d52bf8f4"
+    },
+    {
+      "path": "docs/10-driver-sqlite-nativo.md",
+      "bytes": 1947,
+      "sha256": "f144f7c071e66b5068b3d4c3aa3810792208edcbc35ef1b7a4b5f608c4d0db81"
+    },
+    {
+      "path": "docs/11-etapa-3-cadastros.md",
+      "bytes": 5574,
+      "sha256": "e93cb7c1a845217b4756607a07c29c8c1ecbdfe06507c5342321bd6d1af8813a"
+    },
+    {
+      "path": "docs/12-correcao-0.3.1-historico-precos.md",
+      "bytes": 1201,
+      "sha256": "45691787ce11c80e067ac1e4177f3e484f0edc43a026265ceff58fe18d0ca1db"
+    },
+    {
+      "path": "docs/13-etapa-4-pedidos-e-consolidacao.md",
+      "bytes": 4595,
+      "sha256": "ca00ba8066525058c54c159b6226a2883996d1a7fca407500d961b799f3f1c35"
+    },
+    {
+      "path": "docs/14-preservacao-do-banco-e-custos-por-fornecedor.md",
+      "bytes": 1607,
+      "sha256": "d40ab5fc9eed0a182ecafc277033c480c82e3179179be317b753ab9be9e6c089"
+    },
+    {
+      "path": "docs/15-etapa-6-estoque-e-documentos.md",
+      "bytes": 2568,
+      "sha256": "bd9f30b507c27b705298c5280351f6ee86a84fe21228ef08ba7542825ce1f0df"
+    },
+    {
+      "path": "docs/16-etapa-7-vendas-entregas-e-correcoes.md",
+      "bytes": 4002,
+      "sha256": "5bd0b9eaf7e8f86daf7ac1d58bf803dacb958720e81132951f71d6a1cce2912b"
+    },
+    {
+      "path": "docs/17-etapa-8-financeiro.md",
+      "bytes": 4752,
+      "sha256": "788157d0c8e6f82d3288268fd5cd0c887893405814b5432ec964f73f20ca4822"
+    },
+    {
+      "path": "docs/18-etapa-9-dashboard-relatorios.md",
+      "bytes": 3235,
+      "sha256": "7de19e330036a3b282c82e8144d6f51e0b9cbc9213080b16b0a6500d82d207ff"
+    },
+    {
+      "path": "docs/19-etapa-9-correcao-segura-de-registros.md",
+      "bytes": 4210,
+      "sha256": "9eeff49be211f4c54d4ce957daf7fe6d8e9a25f960c3d48caf1c448122fea9c4"
+    },
+    {
+      "path": "docs/20-etapa-9-2-pedidos-consolidacao-mensal.md",
+      "bytes": 3057,
+      "sha256": "16dcdc6c500be15a5710732f2950509aae3e46f080a0f63459ed5224f0702ac4"
+    },
+    {
+      "path": "docs/21-etapa-9-3-vendas-avulsas-e-correcao-registros.md",
+      "bytes": 5807,
+      "sha256": "16b72ffe854fbc72b3c4ddf07a253fd4ad6603ef555a8d376bfd7f1d1145f08e"
+    },
+    {
+      "path": "package.json",
+      "bytes": 774,
+      "sha256": "c99fbb9427bb38aededfef0317eb56b955b219af015eace7930df943b58e0432"
+    },
+    {
+      "path": "public/assets/de-minas-logo.png",
+      "bytes": 802836,
+      "sha256": "f5f5da59f9aec010eae1cc9dcca15889f8ec5c85cf9e79a9a025dbb0c8ebba42"
+    },
+    {
+      "path": "public/css/styles.css",
+      "bytes": 35989,
+      "sha256": "2f8a81577292d461cac7aea7ebe27615c61add2d340d5fe55800e69a2a1f3da6"
+    },
+    {
+      "path": "public/index.html",
+      "bytes": 10790,
+      "sha256": "7823dbc809520f701ac8a9719b89f7e98b1d31a94c597c72503dfb475d5a77a7"
+    },
+    {
+      "path": "public/js/app.js",
+      "bytes": 18953,
+      "sha256": "4b5d2cc56ad31d1f8b93e262059fa4b059b12e23bd181ff96ca0607f8bbfe00e"
+    },
+    {
+      "path": "public/js/catalog.js",
+      "bytes": 46069,
+      "sha256": "9404d2b78dc7d7972746fff9a98fbf8c66a10a3a97991885e2c80437160dc83b"
+    },
+    {
+      "path": "public/js/deliveries.js",
+      "bytes": 26248,
+      "sha256": "505d7c2091fdaf6391875d548388de2710efa8cc7690c07de952512ee813c41a"
+    },
+    {
+      "path": "public/js/expenses-trips.js",
+      "bytes": 22006,
+      "sha256": "ed09edc02b8481900cb820179d8c6c0f307169d9fceacd282ec0e16cb80f2f92"
+    },
+    {
+      "path": "public/js/financial.js",
+      "bytes": 24959,
+      "sha256": "880aea0b7029eb11505212461fd8b28eedf8d1b08451424f15c7e10db51ddfe1"
+    },
+    {
+      "path": "public/js/inventory.js",
+      "bytes": 15458,
+      "sha256": "e362f594b2c0bddc44e3cf18a8dc24f75b2b65b3df1a695bc500b6a86c4f160e"
+    },
+    {
+      "path": "public/js/order-documents.js",
+      "bytes": 4990,
+      "sha256": "1a0bb556512e1a722787cf55c5836545e3e23c4f3c35f8f470eb2eecf991b762"
+    },
+    {
+      "path": "public/js/orders.js",
+      "bytes": 50854,
+      "sha256": "73b74bd3ca774ed95b2eeded3c5b20b40a37ce4e5166af1a4999dd73f720f0a1"
+    },
+    {
+      "path": "public/js/purchases.js",
+      "bytes": 29724,
+      "sha256": "92a0ff729cd29c18befd8ed79efcbf231aa18e17ced20e1c3525569c7ff51668"
+    },
+    {
+      "path": "public/js/record-management.js",
+      "bytes": 12548,
+      "sha256": "4d296957353c8f8299b6f3d259a0449e32dac678955cc32bfab579aa139a4f2a"
+    },
+    {
+      "path": "public/js/reports.js",
+      "bytes": 23318,
+      "sha256": "e7f4eb9089ed958f43c4d12fc9f49ce534a4ca272b2c914472e9b613cb85c392"
+    },
+    {
+      "path": "scripts/backup-database.js",
+      "bytes": 1874,
+      "sha256": "7268da5e5f0217898baae496e2a0c50d89feea9d0d9f77cbfd8abce061629068"
+    },
+    {
+      "path": "scripts/check-database.js",
+      "bytes": 551,
+      "sha256": "4aa8a6670c3cebcc28e7cce64ff1ee43b659031822a44a8a63030099a44fa631"
+    },
+    {
+      "path": "scripts/import-from-stage7.js",
+      "bytes": 3043,
+      "sha256": "e4d81cfc124c943f18299daa3674bd4112bde7bc5409f0a9512a167e3ce05ff7"
+    },
+    {
+      "path": "scripts/import-from-stage8.js",
+      "bytes": 3089,
+      "sha256": "9c3e4b8efaa9f5eb84e6011ff665f6243aadddac28dc506e381aa0b0177fb57d"
+    },
+    {
+      "path": "scripts/import-from-stage9.js",
+      "bytes": 3225,
+      "sha256": "ca5fc5e3851c5f11a7ccbf46b06726773c2ee1d18b00125d351d18d26f190607"
+    },
+    {
+      "path": "server.js",
+      "bytes": 1537,
+      "sha256": "81796f556face4b4208035dab76e195382524dc3d885acf7e3ca2773d46e646e"
+    },
+    {
+      "path": "storage/attachments/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "storage/backups/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/api.test.js",
+      "bytes": 10797,
+      "sha256": "aa39c101e2d92fab74db17b4f03c568b5089e05270452f11b256d4d7b0e23497"
+    },
+    {
+      "path": "tests/catalog-service.test.js",
+      "bytes": 5697,
+      "sha256": "6d30ec92de6c8063ceec22de6126b6f784516ec17219066378b6118a1433322b"
+    },
+    {
+      "path": "tests/catalog.test.js",
+      "bytes": 7525,
+      "sha256": "9c33d47a8fbbe2de8640d5716d765026f4c814e27a60edfd180dc592d0e452bb"
+    },
+    {
+      "path": "tests/database.test.js",
+      "bytes": 4669,
+      "sha256": "6f1dc06ff746aee04fec26b79abadf8e3a5e947b339d99ee06e64fdba62e0b67"
+    },
+    {
+      "path": "tests/deliveries.service.test.js",
+      "bytes": 12721,
+      "sha256": "9ec55c97a6c1cfb7467897dd6e3d8d5d66f6735b0af763e1b3be002e267ecae5"
+    },
+    {
+      "path": "tests/finance.api.test.js",
+      "bytes": 3735,
+      "sha256": "ebf734b1429cee5c435d6df9992cc5cb139ec7d0109b78bfc3b6665779bc2bf7"
+    },
+    {
+      "path": "tests/finance.service.test.js",
+      "bytes": 11011,
+      "sha256": "2337ea37a399e754a2c43aca6ac6ae80f67609f46958997e97aeb1d3d2381049"
+    },
+    {
+      "path": "tests/inventory.service.test.js",
+      "bytes": 9616,
+      "sha256": "3adefa4da750ea937b8dc6328c1c05dcf6ba0c743a73a9c31d4b8f8c988fc973"
+    },
+    {
+      "path": "tests/manual-sales.api.test.js",
+      "bytes": 2430,
+      "sha256": "1c038653e6cdae8a7f03b7c16c24d050c58306853a3a6ac3ef18bf836cdd81ed"
+    },
+    {
+      "path": "tests/order-document.service.test.js",
+      "bytes": 1557,
+      "sha256": "0614d7de397df90a451665e776ad65252134c84292636c8a82241676097de6e7"
+    },
+    {
+      "path": "tests/orders.service.test.js",
+      "bytes": 6130,
+      "sha256": "f164cdc7bf71408e567179100ab86a5bb9833210c1ad0bcf92794d65f6ee9be6"
+    },
+    {
+      "path": "tests/purchases.service.test.js",
+      "bytes": 2944,
+      "sha256": "c7a8fefb47e378c5a392831ae165d4e73e9b2cc70568d092a4026db2691d0e15"
+    },
+    {
+      "path": "tests/record-management.service.test.js",
+      "bytes": 14337,
+      "sha256": "2257fbcbe394c853b7ec6bb6d52bb548c80e7f71bcd34a6d6dd6ecb6b517a4fc"
+    },
+    {
+      "path": "tests/reports.controller.test.js",
+      "bytes": 1359,
+      "sha256": "64cf7cd5cbf2db902702dbfdb5c4039cd437399a751cc0dae5056186c9876151"
+    },
+    {
+      "path": "tests/reports.service.test.js",
+      "bytes": 5481,
+      "sha256": "68d6d075fc54d8f2f00a597a1d0b36ecd4711599910ee1e5bc12e7ec5a6efb23"
+    },
+    {
+      "path": "tests/stage92.test.js",
+      "bytes": 8443,
+      "sha256": "a2711cb1ca8043e930ad836f1f4a48956b973cd5990e2b5861dff098c0c1d523"
+    },
+    {
+      "path": "tests/stage93.test.js",
+      "bytes": 9124,
+      "sha256": "25b8d52fed60ad3a6784ab5e30c37caba72e6eeba5dafc3e3c2e2a17b4a5f29a"
+    }
+  ]
+}

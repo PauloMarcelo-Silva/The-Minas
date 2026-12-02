@@ -1,0 +1,5 @@
+cd "C:\Users\paulo\UNIPE\Projeto The Minas\de-minas-erp-etapa-9-3"
+npm install
+npm run db:check
+npm test
+npm run dev

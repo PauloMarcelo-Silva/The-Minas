@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173b31">
+  <meta name="description" content="De Minas ERP — gestão integrada da operação">
+  <title>De Minas ERP | Gestão empresarial</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" data-page="dashboard" aria-label="De Minas ERP - Dashboard">
+        <span class="brand-mark" aria-hidden="true"><img class="brand-logo" src="/assets/de-minas-logo.png" alt=""></span>
+        <span class="brand-copy"><strong>DE MINAS</strong><small>GESTÃO EMPRESARIAL</small></span>
+      </a>
+
+      <div class="workspace-label">ESPAÇO DE TRABALHO</div>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <button class="nav-item active" type="button" data-page="dashboard"><span class="nav-icon" data-icon="grid"></span><span>Dashboard</span></button>
+        <div class="nav-section-label">OPERAÇÃO</div>
+        <button class="nav-item" type="button" data-page="clientes"><span class="nav-icon" data-icon="users"></span><span>Clientes</span></button>
+        <button class="nav-item" type="button" data-page="produtos"><span class="nav-icon" data-icon="cheese"></span><span>Produtos</span></button>
+        <button class="nav-item" type="button" data-page="fornecedores"><span class="nav-icon" data-icon="shopping-bag"></span><span>Fornecedores</span></button>
+        <button class="nav-item" type="button" data-page="pedidos"><span class="nav-icon" data-icon="clipboard"></span><span>Pedidos</span></button>
+        <button class="nav-item" type="button" data-page="compras"><span class="nav-icon" data-icon="shopping-bag"></span><span>Compras</span></button>
+        <button class="nav-item" type="button" data-page="estoque"><span class="nav-icon" data-icon="boxes"></span><span>Estoque</span></button>
+        <button class="nav-item" type="button" data-page="vendas"><span class="nav-icon" data-icon="truck"></span><span>Vendas e entregas</span></button>
+        <div class="nav-section-label">GESTÃO</div>
+        <button class="nav-item" type="button" data-page="financeiro"><span class="nav-icon" data-icon="wallet"></span><span>Financeiro</span></button>
+        <button class="nav-item" type="button" data-page="despesas"><span class="nav-icon" data-icon="receipt"></span><span>Despesas e viagens</span></button>
+        <button class="nav-item" type="button" data-page="relatorios"><span class="nav-icon" data-icon="chart"></span><span>Relatórios</span></button>
+        <div class="nav-section-label">SISTEMA</div>
+        <button class="nav-item" type="button" data-page="correcoes"><span class="nav-icon" data-icon="activity"></span><span>Correções de registros</span></button>
+        <button class="nav-item" type="button" data-page="configuracoes"><span class="nav-icon" data-icon="settings"></span><span>Configurações</span></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="local-card">
+          <span class="status-dot"></span>
+          <div><strong>Ambiente local</strong><small id="sidebarDbStatus">Verificando SQLite...</small></div>
+        </div>
+        <div class="sidebar-version">DE MINAS ERP <span>v0.9.3</span></div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Abrir menu"><span data-icon="menu"></span></button>
+          <div class="breadcrumb"><span>De Minas</span><span class="crumb-separator">/</span><strong id="breadcrumbCurrent">Dashboard</strong></div>
+        </div>
+        <div class="topbar-right">
+          <div class="local-indicator"><span class="status-dot" id="serverStatusDot"></span><span id="serverStatusText">Conectando...</span></div>
+          <div class="topbar-divider"></div>
+          <div class="user-chip"><span class="user-avatar">DM</span><span class="user-name">Proprietário</span></div>
+        </div>
+      </header>
+
+      <main class="content" id="mainContent" tabindex="-1">
+        <section class="page-heading">
+          <div>
+            <div class="eyebrow">VISÃO GERAL</div>
+            <h1>Bem-vindo ao <span>De Minas.</span></h1>
+            <p>Acompanhe a operação da empresa em um só lugar.</p>
+          </div>
+          <div class="heading-date"><span class="date-icon" data-icon="calendar"></span><span id="currentDate">Ambiente de demonstração</span></div>
+        </section>
+
+        <section class="notice-banner" aria-label="Aviso sobre a versão">
+          <span class="notice-symbol" data-icon="info"></span>
+          <div><strong id="systemNoticeTitle">Cadastros e catálogo</strong><p id="systemNotice">Verificando a conexão com o servidor e o banco SQLite.</p></div>
+          <span class="preview-tag">ETAPA 9.3</span>
+        </section>
+
+        <section class="section-block">
+          <div class="section-title-row"><div><h2>Visão gerencial</h2><p>Indicadores reais do período selecionado.</p></div><div class="dashboard-period-controls"><label class="form-field"><span>Mês e ano</span><input type="month" id="dashboardMonth"></label><button class="secondary-btn" id="dashboardApply" type="button">Atualizar</button><span class="period-chip" id="dashboardDataStatus">Conectando ao banco...</span></div></div>
+          <div class="metric-grid">
+            <article class="metric-card"><div class="metric-top"><span>Faturamento do mês</span><span class="metric-icon green" data-icon="trending"></span></div><div class="metric-value" data-metric="revenue">—</div><div class="metric-foot">Vendas por entrega confirmada</div></article>
+            <article class="metric-card"><div class="metric-top"><span>Lucro bruto do mês</span><span class="metric-icon gold" data-icon="chart"></span></div><div class="metric-value" data-metric="gross-profit">—</div><div class="metric-foot">Vendas menos custo das mercadorias</div></article>
+            <article class="metric-card"><div class="metric-top"><span>Resultado líquido do mês</span><span class="metric-icon violet" data-icon="trending"></span></div><div class="metric-value" data-metric="net-profit">—</div><div class="metric-foot">Após despesas por competência</div></article>
+            <article class="metric-card"><div class="metric-top"><span>Estoque investido</span><span class="metric-icon blue" data-icon="boxes"></span></div><div class="metric-value" data-metric="inventory">—</div><div class="metric-foot">Avaliado pelo custo médio</div></article>
+            <article class="metric-card"><div class="metric-top"><span>Valores a receber</span><span class="metric-icon violet" data-icon="wallet"></span></div><div class="metric-value" data-metric="receivables">—</div><div class="metric-foot">Saldos em aberto dos clientes</div></article>
+          </div>
+        </section>
+
+        <section class="dashboard-grid">
+          <article class="panel chart-panel">
+            <div class="panel-heading"><div><h2>Movimentação financeira</h2><p>Evolução do faturamento e do resultado no mês selecionado.</p></div><span class="panel-period">Visão mensal</span></div>
+            <div id="dashboardTrendChart" class="report-line-chart"><div class="empty-state compact"><strong>Carregando movimentação...</strong></div></div>
+          </article>
+          <article class="panel attention-panel">
+            <div class="panel-heading"><div><h2>Acompanhar</h2><p>Informações operacionais importantes.</p></div><span class="panel-kebab" aria-hidden="true">•••</span></div>
+            <div class="attention-list">
+              <div class="attention-row"><span class="attention-icon amber" data-icon="clipboard"></span><div><strong>Pedidos pendentes</strong><small>Pedidos aguardando atendimento</small></div><span class="attention-value">—</span></div>
+              <div class="attention-row"><span class="attention-icon red" data-icon="clock"></span><div><strong>Valores vencidos</strong><small>Contas a receber em atraso</small></div><span class="attention-value">—</span></div>
+              <div class="attention-row"><span class="attention-icon teal" data-icon="package"></span><div><strong>Estoque baixo</strong><small>Produtos abaixo do mínimo</small></div><span class="attention-value">—</span></div>
+            </div>
+            <div class="panel-note">Indicadores calculados a partir dos registros efetivos do período.</div>
+          </article>
+        </section>
+
+        <section class="dashboard-grid lower-grid">
+          <article class="panel">
+            <div class="panel-heading"><div><h2>Atividade recente</h2><p>Últimos registros realizados no sistema.</p></div></div>
+            <div id="dashboardActivity" class="report-activity-list"><div class="empty-state compact"><strong>Carregando atividade...</strong></div></div>
+          </article>
+          <article class="panel suppliers-panel">
+            <div class="panel-heading"><div><h2>Fornecedores</h2><p>Parceiros comerciais cadastrados.</p></div></div>
+            <div id="dashboardSupplierChart" class="report-bars"></div><div class="panel-note"><strong id="supplierCountText">Fornecedores cadastrados</strong> · compras registradas no período.</div>
+          </article>
+        </section>
+
+        <section class="dashboard-grid lower-grid">
+          <article class="panel"><div class="panel-heading"><div><h2>Despesas por categoria</h2><p>Distribuição das despesas por competência.</p></div></div><div id="dashboardExpenseChart" class="report-bars"></div></article>
+          <article class="panel"><div class="panel-heading"><div><h2>Produtos mais vendidos</h2><p>Faturamento por produto no período.</p></div></div><div id="dashboardProductChart" class="report-bars"></div></article>
+        </section>
+
+        <footer class="page-footer"><span>De Minas ERP</span><span>Gestão simples, operação organizada.</span><span>Dashboard e relatórios · Etapa 9.3</span></footer>
+      </main>
+    </div>
+  </div>
+  <script src="/js/catalog.js" defer></script>
+  <script src="/js/order-documents.js" defer></script>
+  <script src="/js/orders.js" defer></script>
+  <script src="/js/purchases.js" defer></script>
+  <script src="/js/inventory.js" defer></script>
+  <script src="/js/deliveries.js" defer></script>
+  <script src="/js/financial.js" defer></script>
+  <script src="/js/expenses-trips.js" defer></script>
+  <script src="/js/reports.js" defer></script>
+  <script src="/js/record-management.js" defer></script>
+  <script src="/js/app.js" defer></script>
+</body>
+</html>
